@@ -7,6 +7,7 @@ import pandas as pd
 import time
 from datetime import datetime, timezone
 from factory_iot_anomaly.database import (
+    initialize_database,
     insert_prediction,
     get_prediction_statistics
 )
@@ -36,6 +37,10 @@ baseline_means = joblib.load(BASELINE_PATH)
 print("Training baseline loaded successfully!")
 
 print("Isolation Forest model loaded successfully!")
+
+# Automatically initialize the database
+
+initialize_database()
 
 # Initialize the FastAPI application
 
